@@ -1,0 +1,94 @@
+[package]
+name = "rx-pk"
+version = "0.4.4"
+edition = "2021"
+authors = ["Gun & Clinical Pharmacy Contributors"]
+description = "A zero-dependency, type-safe Rust library for clinical pharmacy, pharmacokinetics (PK/TDM), renal & hepatic dosing, IV admixture & high-alert guardrails, cytotoxic oncology, pharmacogenomics (PGx), emergency toxicology, TPN/burn, and cardiometabolic risk."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/sirawitphaopha/Rx-Crates"
+documentation = "https://docs.rs/rx-pk"
+readme = "README.md"
+keywords = [
+    "pharmacokinetics",
+    "pharmacy",
+    "medical",
+    "clinical",
+    "dosing",
+]
+categories = [
+    "science",
+    "mathematics",
+]
+
+[features]
+default = ["full"]
+
+# รวมทุกโมดูลทางคลินิกครบชุด (20 โมดูล)
+full = [
+    "renal",
+    "hepatic",
+    "pk",
+    "pk_extended",
+    "tdm_specialty",
+    "dosing",
+    "infusion",
+    "iv_prep",
+    "had_ext",
+    "equivalency",
+    "bio_units",
+    "labs",
+    "specialty",
+    "pill_regimen",
+    "pgx",
+    "tb",
+    "emergency",
+    "nutrition_burn",
+    "scores",
+    "oncology",
+    "clinical_ext",
+]
+
+# Core & Organ Function
+renal = []
+hepatic = []
+
+# Pharmacokinetics & TDM
+pk = []
+pk_extended = []
+tdm_specialty = []
+
+# Dosing, IV Admixture & High-Alert Drugs
+dosing = []
+infusion = []
+iv_prep = []
+had_ext = []
+
+# Units, Equivalency & Labs
+equivalency = []
+bio_units = []
+labs = []
+
+# Specialty, PGx, TB & Pill Regimen
+specialty = []
+pill_regimen = []
+pgx = []
+tb = []
+
+# Emergency, TPN/Burn, Scores, Oncology & Multi-Unit Extensions
+emergency = []
+nutrition_burn = []
+scores = []
+oncology = []
+clinical_ext = []
+
+# Optional serialization support for HIS/API/Tauri/WASM
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[dev-dependencies]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
